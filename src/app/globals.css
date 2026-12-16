@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Brand palette ─────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: var(--font-body), "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  --font-arabic: var(--font-arabic-face), "Geeza Pro", "Noto Naskh Arabic", "Segoe UI", sans-serif;
+  --font-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+
+  --color-turquoise-50: #e8fbf9;
+  --color-turquoise-100: #c8f4f0;
+  --color-turquoise-200: #95e9e2;
+  --color-turquoise-300: #5dd9d0;
+  --color-turquoise-400: #2ec7bd;
+  --color-turquoise-500: #13afa6;
+  --color-turquoise-600: #0a807a;
+  --color-turquoise-700: #0c6c68;
+  --color-turquoise-800: #0f5a57;
+  --color-turquoise-900: #0f4a48;
+
+  --color-mint-50: #eefcf5;
+  --color-mint-100: #d3f8e6;
+  --color-mint-200: #a9f0cf;
+  --color-mint-300: #74e3b3;
+  --color-mint-400: #45d097;
+  --color-mint-500: #22b57d;
+  --color-mint-700: #12704d;
+
+  --color-sky-50: #eef7ff;
+  --color-sky-100: #d8ecff;
+  --color-sky-200: #b5dbff;
+  --color-sky-300: #84c3fd;
+  --color-sky-400: #4fa5f8;
+  --color-sky-500: #2b87ee;
+  --color-sky-600: #1b6bd3;
+  --color-sky-700: #1955a8;
+
+  --color-lavender-50: #f4f2ff;
+  --color-lavender-100: #eae6ff;
+  --color-lavender-200: #d6cffe;
+  --color-lavender-300: #baadfc;
+  --color-lavender-400: #9b86f7;
+  --color-lavender-500: #7f63ef;
+  --color-lavender-600: #6a48de;
+  --color-lavender-700: #5536b8;
+
+  --color-coral-50: #fff2f0;
+  --color-coral-100: #ffe1dc;
+  --color-coral-200: #ffc4bb;
+  --color-coral-300: #ff9e90;
+  --color-coral-400: #ff7563;
+  --color-coral-500: #f5543f;
+  --color-coral-600: #d23a26;
+  --color-coral-700: #a92c1c;
+
+  --color-sun-50: #fffaeb;
+  --color-sun-100: #fff1c6;
+  --color-sun-200: #ffe388;
+  --color-sun-300: #ffd04a;
+  --color-sun-400: #ffbe1f;
+  --color-sun-500: #f5a30b;
+  --color-sun-600: #c97a04;
+  --color-sun-700: #9a5b08;
+
+  --color-peach-50: #fff6f1;
+  --color-peach-100: #ffe9dd;
+  --color-peach-200: #ffd2ba;
+  --color-peach-300: #ffb48e;
+  --color-peach-400: #ff9563;
+  --color-peach-600: #c8602c;
+  --color-peach-700: #9e4a20;
+
+  --color-leaf-50: #effcf1;
+  --color-leaf-100: #d8f7de;
+  --color-leaf-200: #b1eebe;
+  --color-leaf-300: #7edf95;
+  --color-leaf-400: #4bcb6c;
+  --color-leaf-500: #2aae4e;
+  --color-leaf-600: #1f8c3e;
+  --color-leaf-700: #1a6e33;
+
+  --color-navy-50: #f2f4fa;
+  --color-navy-100: #e1e6f2;
+  --color-navy-200: #c3cbe2;
+  --color-navy-300: #97a3c6;
+  --color-navy-400: #6876a3;
+  --color-navy-500: #4a5683;
+  --color-navy-600: #36406a;
+  --color-navy-700: #262f55;
+  --color-navy-800: #18203f;
+  --color-navy-900: #0e1530;
+  --color-navy-950: #090e22;
+
+  --color-sand-50: #fbfaf7;
+  --color-sand-100: #f6f3ee;
+  --color-sand-200: #ece7df;
+  --color-sand-300: #ddd5c9;
+
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(14 21 48 / 0.04), 0 4px 16px -4px rgb(14 21 48 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(14 21 48 / 0.05), 0 12px 32px -8px rgb(14 21 48 / 0.16);
+  --shadow-glow: 0 8px 30px -6px rgb(19 175 166 / 0.45);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-pop-in: pop-in 380ms var(--ease-spring) both;
+  --animate-fade-up: fade-up 420ms var(--ease-out-soft) both;
+  --animate-shake: shake 420ms ease-in-out both;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(245 84 63 / 0.45); }
+    100% { box-shadow: 0 0 0 18px rgb(245 84 63 / 0); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+}
+
+/* ─── Semantic tokens (light / dark) ───────────────────────────────────── */
+:root {
+  --bg: var(--color-sand-50);
+  --surface: #ffffff;
+  --surface-2: var(--color-sand-100);
+  --surface-3: var(--color-sand-200);
+  --ink: var(--color-navy-900);
+  --ink-soft: var(--color-navy-500);
+  --ink-faint: var(--color-navy-300);
+  --line: var(--color-sand-200);
+  --line-strong: var(--color-sand-300);
+  --brand: var(--color-turquoise-600);
+  --brand-strong: var(--color-turquoise-700);
+  --brand-soft: var(--color-turquoise-50);
+  --brand-ink: #ffffff;
+  --focus: var(--color-sky-500);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: var(--color-navy-950);
+  --surface: #10172f;
+  --surface-2: var(--color-navy-800);
+  --surface-3: var(--color-navy-700);
+  --ink: var(--color-navy-50);
+  --ink-soft: #a9b3d3;
+  --ink-faint: var(--color-navy-400);
+  --line: #1f2849;
+  --line-strong: #2b355c;
+  --brand: var(--color-turquoise-400);
+  --brand-strong: var(--color-turquoise-300);
+  --brand-soft: rgb(46 199 189 / 0.12);
+  --brand-ink: var(--color-navy-950);
+  --focus: var(--color-sky-300);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-turquoise-200);
+    color: var(--color-navy-900);
+  }
+  [lang="ar"], .script-arabic {
+    font-family: var(--font-arabic);
+    line-height: 1.9;
+  }
+  [lang="zh"], .script-cjk {
+    font-family: var(--font-cjk);
+  }
+}
+
+@layer components {
+  .surface-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-soft);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 0px, var(--surface-3) 120px, var(--surface-2) 240px);
+    background-size: 800px 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 0.75rem;
+  }
+  .brand-gradient {
+    background-image: linear-gradient(135deg, var(--color-turquoise-400) 0%, var(--color-mint-400) 55%, var(--color-sky-300) 100%);
+  }
+  .hero-mesh {
+    background:
+      radial-gradient(60% 60% at 15% 20%, rgb(46 199 189 / 0.22), transparent 70%),
+      radial-gradient(50% 50% at 85% 10%, rgb(155 134 247 / 0.2), transparent 70%),
+      radial-gradient(50% 60% at 70% 90%, rgb(255 149 99 / 0.16), transparent 70%),
+      var(--bg);
+  }
+  .text-gradient {
+    background-image: linear-gradient(120deg, var(--color-turquoise-600), var(--color-sky-500) 50%, var(--color-lavender-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .text-gradient {
+    background-image: linear-gradient(120deg, var(--color-turquoise-300), var(--color-sky-300) 50%, var(--color-lavender-300));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,377 @@
+/**
+ * German course (A1, first A2 units in ./a2.ts). Written for Turkish speakers: Turkish already has
+ * ü/ö and verb-final clauses, but no grammatical gender and no articles, so
+ * every noun is taught with der/die/das and the four cases are introduced early.
+ */
+import { drills, sentenceMaker, vocabMaker } from "../helpers";
+import type { CourseInput } from "../registry";
+import { deA2 } from "./a2";
+
+const v = vocabMaker("de");
+const u01 = sentenceMaker("de", "u01");
+const u02 = sentenceMaker("de", "u02");
+const u03 = sentenceMaker("de", "u03");
+const u04 = sentenceMaker("de", "u04");
+
+export const deCourse: CourseInput = {
+  lang: "de",
+  units: [
+    {
+      id: "de.a1.u01",
+      level: "a1",
+      icon: "👋",
+      title: { tr: "Hallo!", en: "Hallo!" },
+      goal: { tr: "Selamlaşmak ve kendini tanıtmak", en: "Greet people and introduce yourself" },
+      canDo: [
+        { tr: "Selamlaşıp hal hatır sorabilirim.", en: "I can greet people and ask how they are." },
+        { tr: "Adımı ve nereli olduğumu söyleyebilirim.", en: "I can say my name and where I come from." },
+      ],
+      grammar: ["de.g.sein"],
+      vocab: [
+        v("hallo", "hallo", "/haˈloː/", "interj", "merhaba", "", "Hallo, ich bin Elif.", "Merhaba, ben Elif."),
+        v("tschuess", "tschüss", "/tʃʏs/", "interj", "hoşça kal", "informal", "Tschüss, bis morgen!", "Hoşça kal, yarın görüşürüz!", { rel: ["auf Wiedersehen"] }),
+        v("guten-morgen", "guten Morgen", "/ˌɡuːtn̩ ˈmɔʁɡn̩/", "phrase", "günaydın", "", "Guten Morgen, Frau Weber!", "Günaydın, Bayan Weber!"),
+        v("danke", "danke", "/ˈdaŋkə/", "interj", "teşekkürler", "", "Danke schön!", "Çok teşekkürler!"),
+        v("bitte", "bitte", "/ˈbɪtə/", "adv", "lütfen; rica ederim", "", "Ein Wasser, bitte.", "Bir su, lütfen."),
+        v("ja", "ja", "/jaː/", "adv", "evet", "", "Ja, ich komme aus der Türkei.", "Evet, Türkiye'denim."),
+        v("nein", "nein", "/naɪ̯n/", "adv", "hayır", "", "Nein, ich bin nicht müde.", "Hayır, yorgun değilim."),
+        v("entschuldigung", "Entschuldigung", "/ɛntˈʃʊldɪɡʊŋ/", "interj", "affedersiniz, pardon", "", "Entschuldigung, wo ist der Bahnhof?", "Affedersiniz, istasyon nerede?"),
+        v("freund", "der Freund", "/fʁɔɪ̯nt/", "noun", "arkadaş (erkek)", "", "Das ist mein Freund Jonas.", "Bu benim arkadaşım Jonas.", { gender: "m", rel: ["die Freundin"] }),
+        v("lehrerin", "die Lehrerin", "/ˈleːʁəʁɪn/", "noun", "öğretmen (kadın)", "", "Sie ist Lehrerin.", "O öğretmen.", { gender: "f", rel: ["der Lehrer"] }),
+      ],
+      sentences: [
+        u01(1, "Ich bin Elif.", "Ben Elif'im.", "copula"),
+        u01(2, "Ich komme aus der Türkei.", "Türkiye'denim."),
+        u01(3, "Wie heißt du?", "Adın ne?"),
+        u01(4, "Das ist mein Freund.", "Bu benim arkadaşım.", undefined, ["Das ist meine Freundin."]),
+        u01(5, "Wir sind Studenten.", "Biz öğrenciyiz.", "copula", ["Wir sind Studierende."]),
+        u01(6, "Bist du müde?", "Yorgun musun?", "copula"),
+        u01(7, "Mir geht es gut, danke.", "İyiyim, teşekkürler.", undefined, ["Mir geht's gut, danke."]),
+        u01(8, "Sie ist Lehrerin.", "O öğretmen.", "copula", ["Er ist Lehrer."]),
+      ],
+    },
+    {
+      id: "de.a1.u02",
+      level: "a1",
+      icon: "🏠",
+      title: { tr: "Familie und Dinge", en: "Family and things" },
+      goal: { tr: "Aile ve eşyalar; der/die/das", en: "Family and objects; der/die/das" },
+      canDo: [
+        { tr: "Ailemi tanıtabilirim.", en: "I can introduce my family." },
+        { tr: "İsimleri artikelleriyle birlikte kullanabilirim.", en: "I can use nouns with their articles." },
+      ],
+      grammar: ["de.g.articles-gender"],
+      vocab: [
+        v("vater", "der Vater", "/ˈfaːtɐ/", "noun", "baba", "", "Mein Vater kocht gern.", "Babam yemek yapmayı sever.", { gender: "m" }),
+        v("mutter", "die Mutter", "/ˈmʊtɐ/", "noun", "anne", "", "Meine Mutter ist Ärztin.", "Annem doktor.", { gender: "f" }),
+        v("bruder", "der Bruder", "/ˈbʁuːdɐ/", "noun", "erkek kardeş", "", "Mein Bruder hat ein Auto.", "Erkek kardeşimin bir arabası var.", { gender: "m" }),
+        v("schwester", "die Schwester", "/ˈʃvɛstɐ/", "noun", "kız kardeş", "", "Meine Schwester wohnt in Köln.", "Kız kardeşim Köln'de oturuyor.", { gender: "f" }),
+        v("kind", "das Kind", "/kɪnt/", "noun", "çocuk", "", "Das Kind spielt im Garten.", "Çocuk bahçede oynuyor.", { gender: "n" }),
+        v("haus", "das Haus", "/haʊ̯s/", "noun", "ev", "", "Das Haus ist groß.", "Ev büyük.", { gender: "n" }),
+        v("hund", "der Hund", "/hʊnt/", "noun", "köpek", "", "Der Hund ist klein.", "Köpek küçük.", { gender: "m" }),
+        v("katze", "die Katze", "/ˈkatsə/", "noun", "kedi", "", "Die Katze schläft.", "Kedi uyuyor.", { gender: "f" }),
+        v("buch", "das Buch", "/buːx/", "noun", "kitap", "", "Das Buch ist neu.", "Kitap yeni.", { gender: "n" }),
+        v("tisch", "der Tisch", "/tɪʃ/", "noun", "masa", "", "Der Tisch ist aus Holz.", "Masa ahşap.", { gender: "m" }),
+        v("stadt", "die Stadt", "/ʃtat/", "noun", "şehir", "", "Berlin ist eine große Stadt.", "Berlin büyük bir şehir.", { gender: "f" }),
+        v("auto", "das Auto", "/ˈaʊ̯to/", "noun", "araba", "", "Das Auto ist rot.", "Araba kırmızı.", { gender: "n" }),
+      ],
+      sentences: [
+        u02(1, "Der Hund ist klein.", "Köpek küçük.", "grammatical-gender"),
+        u02(2, "Die Katze schläft.", "Kedi uyuyor.", "grammatical-gender"),
+        u02(3, "Das Haus ist groß.", "Ev büyük.", "grammatical-gender"),
+        u02(4, "Mein Bruder hat ein Auto.", "Erkek kardeşimin bir arabası var.", "grammatical-gender"),
+        u02(5, "Meine Mutter ist Ärztin.", "Annem doktor."),
+        u02(6, "Das Buch liegt auf dem Tisch.", "Kitap masanın üstünde.", "grammatical-gender"),
+        u02(7, "Berlin ist eine große Stadt.", "Berlin büyük bir şehir.", "grammatical-gender"),
+        u02(8, "Wir haben zwei Kinder.", "İki çocuğumuz var."),
+      ],
+    },
+    {
+      id: "de.a1.u03",
+      level: "a1",
+      icon: "☕",
+      title: { tr: "Im Café", en: "At the café" },
+      goal: { tr: "Sipariş vermek; ismin -i hali (Akkusativ)", en: "Order food and drinks; the accusative" },
+      canDo: [
+        { tr: "Kafede sipariş verip ödeme yapabilirim.", en: "I can order and pay in a café." },
+        { tr: "einen/eine/ein'i doğru kullanabilirim.", en: "I can use einen/eine/ein correctly." },
+      ],
+      grammar: ["de.g.accusative"],
+      vocab: [
+        v("kaffee", "der Kaffee", "/ˈkafe/", "noun", "kahve", "", "Ich möchte einen Kaffee.", "Bir kahve istiyorum.", { gender: "m" }),
+        v("tee", "der Tee", "/teː/", "noun", "çay", "", "Der Tee ist heiß.", "Çay sıcak.", { gender: "m" }),
+        v("wasser", "das Wasser", "/ˈvasɐ/", "noun", "su", "", "Ein Glas Wasser, bitte.", "Bir bardak su, lütfen.", { gender: "n" }),
+        v("milch", "die Milch", "/mɪlç/", "noun", "süt", "", "Mit Milch, bitte.", "Sütlü, lütfen.", { gender: "f" }),
+        v("brot", "das Brot", "/bʁoːt/", "noun", "ekmek", "", "Das Brot ist frisch.", "Ekmek taze.", { gender: "n" }),
+        v("kuchen", "der Kuchen", "/ˈkuːxn̩/", "noun", "pasta, kek", "", "Der Kuchen schmeckt gut.", "Pasta güzel.", { gender: "m" }),
+        v("rechnung", "die Rechnung", "/ˈʁɛçnʊŋ/", "noun", "hesap, fatura", "", "Die Rechnung, bitte.", "Hesap, lütfen.", { gender: "f" }),
+        v("moechte", "ich möchte", "/ɪç ˈmœçtə/", "phrase", "istiyorum (kibar)", "", "Ich möchte bezahlen.", "Ödemek istiyorum."),
+        v("bezahlen", "bezahlen", "/bəˈtsaːlən/", "verb", "ödemek", "", "Kann ich mit Karte bezahlen?", "Kartla ödeyebilir miyim?"),
+        v("zucker", "der Zucker", "/ˈtsʊkɐ/", "noun", "şeker", "", "Ich nehme keinen Zucker.", "Şeker almıyorum.", { gender: "m" }),
+      ],
+      sentences: [
+        u03(1, "Ich möchte einen Kaffee, bitte.", "Bir kahve istiyorum, lütfen.", "case-endings"),
+        u03(2, "Ich nehme eine Tasse Tee.", "Bir fincan çay alayım.", "case-endings"),
+        u03(3, "Haben Sie Kuchen?", "Pastanız var mı?"),
+        u03(4, "Die Rechnung, bitte.", "Hesap, lütfen."),
+        u03(5, "Ich nehme keinen Zucker.", "Şeker almıyorum.", "case-endings"),
+        u03(6, "Er bestellt ein Glas Wasser.", "O bir bardak su sipariş ediyor.", "case-endings", ["Sie bestellt ein Glas Wasser."]),
+        u03(7, "Was kostet das Brot?", "Ekmek ne kadar?"),
+        u03(8, "Ich möchte bezahlen.", "Ödemek istiyorum."),
+      ],
+    },
+    {
+      id: "de.a1.u04",
+      level: "a1",
+      icon: "🗓️",
+      title: { tr: "Mein Tag", en: "My day" },
+      goal: { tr: "Günlük rutin; fiil ikinci sırada", en: "Daily routine; verb in second position" },
+      canDo: [
+        { tr: "Günlük işlerimi anlatabilirim.", en: "I can describe my daily activities." },
+        { tr: "Zaman ifadesiyle başlayan cümlede fiili doğru yere koyabilirim.", en: "I can place the verb correctly after a time expression." },
+      ],
+      grammar: ["de.g.verb-second"],
+      vocab: [
+        v("arbeiten", "arbeiten", "/ˈaʁbaɪ̯tn̩/", "verb", "çalışmak", "", "Er arbeitet in Berlin.", "O Berlin'de çalışıyor."),
+        v("wohnen", "wohnen", "/ˈvoːnən/", "verb", "oturmak, ikamet etmek", "", "Ich wohne in Istanbul.", "İstanbul'da oturuyorum."),
+        v("lernen", "lernen", "/ˈlɛʁnən/", "verb", "öğrenmek", "", "Wir lernen Deutsch.", "Almanca öğreniyoruz."),
+        v("spielen", "spielen", "/ˈʃpiːlən/", "verb", "oynamak; çalmak", "", "Die Kinder spielen Fußball.", "Çocuklar futbol oynuyor."),
+        v("kochen", "kochen", "/ˈkɔxn̩/", "verb", "yemek yapmak", "", "Am Abend koche ich.", "Akşam yemek yaparım."),
+        v("trinken", "trinken", "/ˈtʁɪŋkn̩/", "verb", "içmek", "", "Trinkst du Tee?", "Çay içer misin?"),
+        v("heute", "heute", "/ˈhɔɪ̯tə/", "adv", "bugün", "", "Heute lerne ich Deutsch.", "Bugün Almanca çalışıyorum."),
+        v("morgen", "morgen", "/ˈmɔʁɡn̩/", "adv", "yarın", "", "Morgen spielen wir Fußball.", "Yarın futbol oynuyoruz."),
+        v("immer", "immer", "/ˈɪmɐ/", "adv", "her zaman", "", "Ich trinke immer Kaffee.", "Hep kahve içerim."),
+        v("oft", "oft", "/ɔft/", "adv", "sık sık", "", "Wir kochen oft zusammen.", "Sık sık birlikte yemek yaparız."),
+      ],
+      sentences: [
+        u04(1, "Ich wohne in Istanbul.", "İstanbul'da oturuyorum."),
+        u04(2, "Heute lerne ich Deutsch.", "Bugün Almanca çalışıyorum.", "word-order"),
+        u04(3, "Am Abend koche ich.", "Akşamları yemek yaparım.", "word-order"),
+        u04(4, "Er arbeitet in Berlin.", "O Berlin'de çalışıyor.", undefined, ["Sie arbeitet in Berlin."]),
+        u04(5, "Morgen spielen wir Fußball.", "Yarın futbol oynuyoruz.", "word-order"),
+        u04(6, "Trinkst du oft Kaffee?", "Sık sık kahve içer misin?"),
+        u04(7, "Wir lernen zusammen.", "Birlikte öğreniyoruz."),
+        u04(8, "Montags arbeite ich immer.", "Pazartesileri hep çalışırım.", "word-order"),
+      ],
+    },
+    ...deA2.units,
+  ],
+  grammar: [
+    {
+      id: "de.g.sein",
+      level: "a1",
+      tag: "copula",
+      title: { tr: "sein fiili (olmak)", en: "The verb sein" },
+      summary: { tr: "ich bin, du bist, er/sie/es ist…", en: "ich bin, du bist, er/sie/es ist…" },
+      explanation: {
+        tr: "'sein', Türkçedeki '-im, -sin, -dir' eklerinin karşılığıdır. İspanyolcadan farklı olarak Almancada özne zamiri düşmez: 'Ich bin müde' (Yorgunum).\n\nResmî hitap için 'Sie' (büyük S) kullanılır ve fiil çoğul gibi çekilir: 'Sind Sie Frau Weber?'\n\nMeslek söylerken artikel kullanılmaz: 'Sie ist Lehrerin.'",
+        en: "sein is irregular and the subject pronoun is always used. Formal 'Sie' takes the plural form. No article before professions.",
+      },
+      table: [
+        ["ich bin", "ben …im"],
+        ["du bist", "sen …sin"],
+        ["er / sie / es ist", "o …dır"],
+        ["wir sind", "biz …iz"],
+        ["ihr seid", "siz …siniz"],
+        ["sie / Sie sind", "onlar / siz (resmî)"],
+      ],
+      examples: [
+        { text: "Ich bin Ingenieur.", tr: "Mühendisim." },
+        { text: "Sind Sie Herr Yılmaz?", tr: "Siz Bay Yılmaz mısınız?" },
+      ],
+      turkishMistakes: [
+        { wrong: "Bin müde.", right: "Ich bin müde.", why: "Almancada özne zamiri düşmez." },
+        { wrong: "Sie ist eine Lehrerin.", right: "Sie ist Lehrerin.", why: "Meslekten önce genellikle artikel gelmez." },
+      ],
+      drills: drills("sein", "copula", [
+        ["Ich ___ müde.", ["bin", "ist", "bist"], "bin", "ich → bin.", "Yorgunum."],
+        ["Du ___ mein Freund.", ["bist", "bin", "sind"], "bist", "du → bist.", "Sen benim arkadaşımsın."],
+        ["Er ___ Lehrer.", ["ist", "sind", "bin"], "ist", "er → ist.", "O öğretmen."],
+        ["Wir ___ aus der Türkei.", ["sind", "seid", "ist"], "sind", "wir → sind.", "Türkiye'liyiz."],
+        ["Ihr ___ sehr nett.", ["seid", "sind", "ist"], "seid", "ihr → seid.", "Çok naziksiniz."],
+      ]),
+    },
+    {
+      id: "de.g.articles-gender",
+      level: "a1",
+      tag: "grammatical-gender",
+      title: { tr: "der, die, das: isimlerin cinsiyeti", en: "der, die, das: noun gender" },
+      summary: { tr: "Her ismi artikeliyle öğren; işe yarayan ipuçları", en: "Learn every noun with its article; useful patterns" },
+      explanation: {
+        tr: "Almancada üç cinsiyet vardır: eril (der), dişil (die), nötr (das). Cinsiyet çoğu zaman mantıkla tahmin edilemez — 'das Mädchen' (kız) nötrdür!\n\nAma işe yarayan kalıplar var:\n• -ung, -heit, -keit, -schaft, -ion → die (die Zeitung)\n• -chen, -lein → das (das Mädchen)\n• Günler, aylar, mevsimler → der (der Montag)\n\nÇoğulda artikel her zaman 'die'dir: die Hunde, die Bücher.\n\nAltın kural: kelimeyi asla artikelsiz öğrenme. Parla kelime kartlarında artikel renkle de gösterilir.",
+        en: "German has three genders. Patterns help: -ung/-heit/-keit/-ion → die; -chen/-lein → das; days and months → der. The plural article is always die. Always learn the article with the noun.",
+      },
+      table: [
+        ["der (eril)", "der Hund, der Montag"],
+        ["die (dişil)", "die Katze, die Zeitung"],
+        ["das (nötr)", "das Buch, das Mädchen"],
+        ["die (tüm çoğullar)", "die Bücher, die Hunde"],
+      ],
+      examples: [
+        { text: "Die Zeitung liegt auf dem Tisch.", tr: "Gazete masanın üstünde." },
+        { text: "Das Mädchen liest ein Buch.", tr: "Kız bir kitap okuyor." },
+      ],
+      turkishMistakes: [
+        { wrong: "Die Mädchen ist nett.", right: "Das Mädchen ist nett.", why: "-chen ile biten isimler her zaman das." },
+        { wrong: "Hund ist klein.", right: "Der Hund ist klein.", why: "Tekil isim genellikle artikelle kullanılır." },
+      ],
+      drills: drills("art", "grammatical-gender", [
+        ["___ Hund ist klein.", ["Der", "Die", "Das"], "Der", "Hund eril → der.", "Köpek küçük."],
+        ["___ Katze schläft.", ["Der", "Die", "Das"], "Die", "Katze dişil → die.", "Kedi uyuyor."],
+        ["___ Buch ist neu.", ["Der", "Die", "Das"], "Das", "Buch nötr → das.", "Kitap yeni."],
+        ["___ Mädchen spielt.", ["Der", "Die", "Das"], "Das", "-chen → her zaman das.", "Kız oynuyor."],
+        ["___ Zeitung liegt hier.", ["Der", "Die", "Das"], "Die", "-ung → her zaman die.", "Gazete burada."],
+      ]),
+    },
+    {
+      id: "de.g.accusative",
+      level: "a1",
+      tag: "case-endings",
+      title: { tr: "Akkusativ: ismin -i hali", en: "The accusative case" },
+      summary: { tr: "Yalnızca eril artikel değişir: der → den, ein → einen", en: "Only the masculine changes: der → den, ein → einen" },
+      explanation: {
+        tr: "Türkçedeki belirtme hali (-ı/-i) Almancada artikelle gösterilir. İyi haber: yalnızca ERİL artikel değişir.\n\nder → den · ein → einen · kein → keinen\ndie, das ve çoğullar aynı kalır.\n\nhaben, möchten, nehmen, kaufen, sehen, brauchen gibi fiillerin nesnesi Akkusativ'dir: 'Ich habe einen Bruder.'",
+        en: "The direct object takes the accusative. Only masculine articles change: der → den, ein → einen, kein → keinen.",
+      },
+      table: [
+        ["der → den", "Ich sehe den Hund."],
+        ["ein → einen", "Ich möchte einen Kaffee."],
+        ["die / das (değişmez)", "Ich nehme die Suppe / das Brot."],
+        ["kein → keinen", "Ich habe keinen Zucker."],
+      ],
+      examples: [
+        { text: "Wir kaufen einen Tisch.", tr: "Bir masa alıyoruz." },
+        { text: "Siehst du den Bahnhof?", tr: "İstasyonu görüyor musun?" },
+      ],
+      turkishMistakes: [
+        { wrong: "Ich habe ein Bruder.", right: "Ich habe einen Bruder.", why: "Bruder eril ve nesne → einen." },
+        { wrong: "Ich möchte einen Wasser.", right: "Ich möchte ein Wasser.", why: "Wasser nötrdür; nötr değişmez." },
+      ],
+      drills: drills("akk", "case-endings", [
+        ["Ich habe ___ Bruder.", ["einen", "ein", "eine"], "einen", "Eril nesne → einen.", "Bir erkek kardeşim var."],
+        ["Sie trinkt ___ Tee.", ["einen", "ein", "eine"], "einen", "der Tee eril → einen.", "O bir çay içiyor."],
+        ["Wir kaufen ___ Auto.", ["ein", "einen", "eine"], "ein", "das Auto nötr → değişmez.", "Bir araba alıyoruz."],
+        ["Ich sehe ___ Frau.", ["die", "der", "den"], "die", "Dişil → değişmez.", "Kadını görüyorum."],
+        ["Er kauft ___ Tisch.", ["einen", "ein", "eine"], "einen", "der Tisch eril → einen.", "O bir masa alıyor."],
+      ]),
+    },
+    {
+      id: "de.g.verb-second",
+      level: "a1",
+      tag: "word-order",
+      title: { tr: "Fiil ikinci sırada (V2)", en: "Verb-second word order" },
+      summary: { tr: "Cümle neyle başlarsa başlasın, çekimli fiil 2. sırada", en: "Whatever comes first, the conjugated verb comes second" },
+      explanation: {
+        tr: "Türkçede fiil sondadır. Almanca ana cümlede çekimli fiil HER ZAMAN ikinci öğedir.\n\nCümle zaman ya da yer ifadesiyle başlarsa özne fiilden sonraya geçer:\n'Ich lerne heute Deutsch.' → 'Heute lerne ich Deutsch.'\n\nİlginç bir bilgi: yan cümlelerde (weil, dass) fiil sona gider — tıpkı Türkçedeki gibi! Bunu ileride göreceksin.",
+        en: "In main clauses the conjugated verb is always the second element. If a time or place phrase comes first, the subject moves after the verb.",
+      },
+      table: [
+        ["Özne – fiil – …", "Ich lerne heute Deutsch."],
+        ["Zaman – fiil – özne – …", "Heute lerne ich Deutsch."],
+        ["Yer – fiil – özne – …", "In Berlin gibt es viele Museen."],
+      ],
+      examples: [
+        { text: "Am Wochenende besuchen wir meine Oma.", tr: "Hafta sonu büyükannemi ziyaret ediyoruz." },
+        { text: "Jetzt bin ich müde.", tr: "Şimdi yorgunum." },
+      ],
+      turkishMistakes: [
+        { wrong: "Heute ich lerne Deutsch.", right: "Heute lerne ich Deutsch.", why: "Fiil ikinci sırada kalmalı." },
+        { wrong: "Ich heute Deutsch lerne.", right: "Ich lerne heute Deutsch.", why: "Ana cümlede fiil sona gitmez." },
+      ],
+      drills: drills("v2", "word-order", [
+        ["Morgen ___ ins Kino.", ["gehen wir", "wir gehen", "wir gehe"], "gehen wir", "Zaman başta → fiil, sonra özne.", "Yarın sinemaya gidiyoruz."],
+        ["Am Abend ___ Pizza.", ["koche ich", "ich koche", "kochen ich"], "koche ich", "Fiil 2. sırada, özne arkasında.", "Akşam pizza yapıyorum."],
+        ["Jetzt ___ müde.", ["ich bin", "bin ich", "ich ist"], "bin ich", "Jetzt başta → bin ich.", "Şimdi yorgunum."],
+        ["In Berlin ___ viele Museen.", ["es gibt", "gibt es", "gibt"], "gibt es", "Yer ifadesi başta → gibt es.", "Berlin'de çok müze var."],
+        ["Heute ___ Deutsch.", ["lerne ich", "ich lerne", "lernen ich"], "lerne ich", "Fiil ikinci sırada.", "Bugün Almanca çalışıyorum."],
+      ]),
+    },
+    ...deA2.grammar,
+  ],
+  readings: [
+    {
+      id: "de.r.jonas",
+      level: "a1",
+      genre: "story",
+      title: "Ich heiße Jonas",
+      titleTr: "Benim adım Jonas",
+      paragraphs: [
+        "Hallo! Ich heiße Jonas und ich bin 28 Jahre alt. Ich komme aus Hamburg, aber ich wohne jetzt in München.",
+        "Ich bin Koch und arbeite in einem Restaurant. Meine Freundin heißt Aylin. Sie kommt aus Izmir und ist Lehrerin.",
+        "Am Wochenende kochen wir zusammen. Aylin kocht türkisch, ich koche deutsch. Das ist perfekt!",
+      ],
+      glossary: [
+        { term: "der Koch", tr: "aşçı" },
+        { term: "am Wochenende", tr: "hafta sonu" },
+        { term: "zusammen", tr: "birlikte" },
+      ],
+      questions: [
+        { q: "Wo wohnt Jonas jetzt?", options: ["In Hamburg", "In München", "In Izmir"], answer: 1 },
+        { q: "Was ist Aylin von Beruf?", options: ["Köchin", "Ärztin", "Lehrerin"], answer: 2 },
+        { q: "Was machen sie am Wochenende?", options: ["Sie kochen zusammen", "Sie arbeiten", "Sie spielen Fußball"], answer: 0 },
+      ],
+    },
+    ...deA2.readings,
+  ],
+  listening: [
+    {
+      id: "de.l.baeckerei",
+      level: "a1",
+      kind: "dialogue",
+      title: "In der Bäckerei",
+      titleTr: "Fırında",
+      accent: "de-DE",
+      lines: [
+        { speaker: "Verkäuferin", text: "Guten Morgen! Was darf es sein?", voice: "a" },
+        { speaker: "Kunde", text: "Guten Morgen. Ich möchte zwei Brötchen und einen Kaffee, bitte.", voice: "b" },
+        { speaker: "Verkäuferin", text: "Zum Mitnehmen oder zum Hiertrinken?", voice: "a" },
+        { speaker: "Kunde", text: "Zum Mitnehmen, bitte.", voice: "b" },
+        { speaker: "Verkäuferin", text: "Das macht drei Euro zwanzig.", voice: "a" },
+      ],
+      questions: [
+        { q: "Was kauft der Kunde?", options: ["Zwei Brötchen und einen Kaffee", "Einen Kuchen", "Ein Brot und einen Tee"], answer: 0 },
+        { q: "Wie viel kostet es?", options: ["2,30 €", "3,20 €", "3,02 €"], answer: 1 },
+      ],
+    },
+  ],
+  placement: [
+    { id: "de.p.01", level: "prea1", skill: "vocabulary", stem: "'Teşekkürler' Almanca nasıl söylenir?", options: ["danke", "bitte", "hallo", "tschüss"], answer: 0 },
+    { id: "de.p.02", level: "prea1", skill: "grammar", stem: "Ich ___ Elif.", options: ["bist", "bin", "ist", "sind"], answer: 1 },
+    { id: "de.p.03", level: "a1", skill: "grammar", stem: "___ Katze ist schwarz.", options: ["Der", "Die", "Das", "Den"], answer: 1 },
+    { id: "de.p.04", level: "a1", skill: "grammar", stem: "Ich möchte ___ Kaffee.", options: ["ein", "eine", "einen", "einem"], answer: 2 },
+    { id: "de.p.05", level: "a1", skill: "grammar", stem: "Heute ___ Deutsch.", options: ["ich lerne", "lerne ich", "lernen ich", "ich lernen"], answer: 1 },
+    { id: "de.p.06", level: "a2", skill: "grammar", stem: "Gestern ___ ich ins Kino gegangen.", options: ["habe", "bin", "war", "hatte"], answer: 1 },
+    { id: "de.p.07", level: "a2", skill: "grammar", stem: "Ich fahre mit ___ Bus.", options: ["der", "den", "dem", "des"], answer: 2 },
+    { id: "de.p.08", level: "b1", skill: "grammar", stem: "Ich lerne Deutsch, weil ich in Berlin ___.", options: ["arbeiten möchte", "möchte arbeiten", "arbeite möchte", "möchten arbeiten"], answer: 0 },
+  ],
+  pronunciation: [
+    {
+      id: "de.pr.ich-ach",
+      title: { tr: "ich ve ach: iki 'ch' sesi", en: "ich vs ach: two 'ch' sounds" },
+      focus: "/ç/ /x/",
+      tag: "velar-fricative",
+      tipTr: "e, i, ü, ö, ä'den sonra 'ch' incedir /ç/: Türkçe 'hiç' ve 'hikâye' sözcüklerinin başındaki ince h sesine çok yakın (ich, Milch). a, o, u'dan sonra kalındır /x/: gırtlaktan hırıltılı (ach, Buch).",
+      pairs: [
+        ["ich", "ach"],
+        ["Bücher", "Buch"],
+        ["Löcher", "Loch"],
+        ["Dächer", "Dach"],
+      ],
+      sentences: ["Ich möchte Milch und ein Buch.", "Acht Bücher liegen auf dem Dach."],
+    },
+    {
+      id: "de.pr.vowel-length",
+      title: { tr: "Uzun ve kısa ünlüler", en: "Long vs short vowels" },
+      focus: "aː/a, iː/ɪ",
+      tag: "vowel-length",
+      tipTr: "Almancada ünlü uzunluğu anlam değiştirir. Çift ünsüzden önce ünlü kısa (Stadt, Mitte), h ya da tek ünsüzden önce çoğu zaman uzundur (Staat, Miete). ü ve ö zaten Türkçede var — büyük avantajın!",
+      pairs: [
+        ["Staat", "Stadt"],
+        ["Miete", "Mitte"],
+        ["Ofen", "offen"],
+        ["Höhle", "Hölle"],
+      ],
+      sentences: ["Die Miete in der Stadtmitte ist hoch.", "Der Ofen ist offen."],
+    },
+  ],
+};

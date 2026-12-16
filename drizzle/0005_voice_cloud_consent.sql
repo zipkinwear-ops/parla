@@ -1,0 +1,1 @@
+ALTER TABLE "user_settings" ADD COLUMN "voice_cloud_consent" boolean DEFAULT false NOT NULL;
